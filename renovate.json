@@ -17,7 +17,6 @@
   "prHourlyLimit": 0,
   "packageRules": [
     {
-      "description": "runpod/comfyui tags look like 2.4.1-comfyuiv0.44.0-cuda13.2: order by image version, never switch CUDA flavour by itself",
       "matchDatasources": [
         "docker"
       ],
