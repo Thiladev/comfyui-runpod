@@ -7,9 +7,10 @@ FROM runpod/comfyui:${RUNPOD_COMFYUI_TAG}
 
 ENV MODELS_DIR=/models
 
-# Baked copy: RunPod's first-time setup copies /opt/comfyui-baked to the volume
+# Make ComfyUI read every model type from /models.
+# Baked copy: first-time setup copies /opt/comfyui-baked to the volume.
 COPY extra_model_paths.yaml /opt/comfyui-baked/extra_model_paths.yaml
-# Master copy used by the entrypoint for volumes that already exist
+# Master copy used by the entrypoint for volumes that already exist.
 COPY extra_model_paths.yaml /opt/extra_model_paths.yaml
 COPY entrypoint.sh /comfyui-entrypoint.sh
 RUN chmod +x /comfyui-entrypoint.sh

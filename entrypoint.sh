@@ -14,4 +14,17 @@ mountpoint -q "$MODELS_DIR" || echo "[entrypoint] NOTE: $MODELS_DIR is not a mou
 # (On a brand-new volume the dir doesn't exist yet and is created from the baked copy.)
 [ -d "$COMFYUI_DIR" ] && cp /opt/extra_model_paths.yaml "$COMFYUI_DIR/extra_model_paths.yaml"
 
+# Existing ComfyUI install on the volume: keep it as is.
+# RunPod's /start.sh re-syncs /opt/comfyui-baked over the volume whenever the bundle
+# manifest differs, which takes minutes on a network volume and overwrites the volume's
+# ComfyUI. Marking the manifest as current makes it log "bundle is current" and skip it.
+# A brand-new volume (no ComfyUI yet) still gets the normal first-time copy.
+# Set COMFYUI_SYNC_BAKED=1 to get RunPod's default behaviour back for this boot.
+BAKED_MANIFEST=/opt/comfyui-baked/.runpod-bundle-version
+if [ "${COMFYUI_SYNC_BAKED:-0}" != "1" ] \
+   && [ -f "$COMFYUI_DIR/main.py" ] && [ -d "$COMFYUI_DIR/comfy" ] && [ -d "$COMFYUI_DIR/comfy_extras" ]; then
+  cp "$BAKED_MANIFEST" "$COMFYUI_DIR/.runpod-bundle-version"
+  echo "[entrypoint] Existing ComfyUI found in $COMFYUI_DIR: not syncing the image's bundle (COMFYUI_SYNC_BAKED=1 to force)."
+fi
+
 exec /start.sh "$@"

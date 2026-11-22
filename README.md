@@ -23,7 +23,15 @@ Mount your volume at `/models`:
 
 Missing sub-folders are created at startup. `/models` is the default location for downloads too (`is_default: true`).
 
-RunPod's `/start.sh` keeps ComfyUI in `/workspace/runpod-slim/ComfyUI` (the volume) and re-syncs it from the image when the bundle changes. It never touches `extra_model_paths.yaml`, so the entrypoint rewrites it on each start.
+## ComfyUI on the volume
+
+RunPod's `/start.sh` keeps ComfyUI in `/workspace/runpod-slim/ComfyUI` (the volume). Normally it re-syncs it from the image's bundle whenever the image changes, which takes minutes on a network volume and overwrites your version.
+
+This image doesn't: **if the volume already has a ComfyUI install it is left alone**, and the image's ComfyUI is only used to seed an empty volume. Update ComfyUI on the volume yourself (git, ComfyUI-Manager, ...). Set `COMFYUI_SYNC_BAKED=1` for one boot to get RunPod's sync back.
+
+`extra_model_paths.yaml` is never touched by RunPod's sync, so the entrypoint rewrites it on each start.
+
+RunPod's `/start.sh` refuses to start ComfyUI unless `COMFYUI_PASSWORD` (12+ characters) is set on the pod.
 
 ## Extra flags
 
