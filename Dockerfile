@@ -7,6 +7,11 @@ FROM runpod/comfyui:${RUNPOD_COMFYUI_TAG}
 
 ENV MODELS_DIR=/models
 
+# Default login for ComfyUI (RunPod's /start.sh refuses to start it without one, 12+ chars).
+# Private image only: this is readable in the image layers and in this repo.
+# Override per pod by setting COMFYUI_PASSWORD in the RunPod template / docker run -e.
+ENV COMFYUI_PASSWORD=tdWW7ER7W45etsy6VXQkdocl
+
 # Make ComfyUI read every model type from /models.
 # Baked copy: first-time setup copies /opt/comfyui-baked to the volume.
 COPY extra_model_paths.yaml /opt/comfyui-baked/extra_model_paths.yaml

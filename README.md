@@ -31,7 +31,7 @@ This image doesn't: **if the volume already has a ComfyUI install it is left alo
 
 `extra_model_paths.yaml` is never touched by RunPod's sync, so the entrypoint rewrites it on each start.
 
-RunPod's `/start.sh` refuses to start ComfyUI unless `COMFYUI_PASSWORD` (12+ characters) is set on the pod.
+RunPod's `/start.sh` refuses to start ComfyUI unless `COMFYUI_PASSWORD` (12+ characters) is set. The image bakes a default one (see the `Dockerfile`; **keep the image and repo private**). Set `COMFYUI_PASSWORD` in the RunPod template to override it.
 
 ## Extra flags
 
