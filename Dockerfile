@@ -8,7 +8,7 @@ FROM runpod/comfyui:${RUNPOD_COMFYUI_TAG}
 ENV MODELS_DIR=/models
 
 # Default login for ComfyUI (RunPod's /start.sh refuses to start it without one, 12+ chars).
-# Private image only: this is readable in the image layers and in this repo.
+# Placeholder only, so a first start doesn't hang: it is public (image layers and repo).
 # Override per pod by setting COMFYUI_PASSWORD in the RunPod template / docker run -e.
 ENV COMFYUI_PASSWORD=tdWW7ER7W45etsy6VXQkdocl
 
